@@ -31,7 +31,7 @@ export default function PublicNavbar() {
             <div className="w-9 h-9 rounded-xl bg-electric-500 flex items-center justify-center group-hover:bg-electric-600 transition-colors">
               <Zap className="w-5 h-5 text-white" />
             </div>
-            <span className={`text-xl font-display font-bold transition-colors ${scrolled ? 'text-navy-900' : 'text-white'}`}>
+            <span className="text-xl font-display font-bold text-navy-900">
               Skill<span className="text-electric-500">Forge</span>
             </span>
           </Link>
@@ -44,8 +44,8 @@ export default function PublicNavbar() {
                 to={link.path}
                 className={`px-4 py-2 text-sm font-medium rounded-lg transition-colors ${
                   location.pathname === link.path
-                    ? scrolled ? 'text-electric-500 bg-electric-50' : 'text-white bg-white/10'
-                    : scrolled ? 'text-navy-600 hover:text-navy-900 hover:bg-navy-50' : 'text-navy-200 hover:text-white hover:bg-white/10'
+                    ? 'text-electric-500 bg-electric-50'
+                    : 'text-navy-600 hover:text-navy-900 hover:bg-navy-50'
                 }`}
               >
                 {link.label}
@@ -57,7 +57,7 @@ export default function PublicNavbar() {
           <div className="hidden lg:flex items-center gap-3">
             <Link
               to="/login"
-              className={`px-4 py-2 text-sm font-semibold transition-colors ${scrolled ? 'text-navy-700 hover:text-electric-500' : 'text-white/80 hover:text-white'}`}
+              className="px-4 py-2 text-sm font-semibold text-navy-700 hover:text-electric-500 transition-colors"
             >
               Log In
             </Link>
@@ -71,7 +71,7 @@ export default function PublicNavbar() {
 
           {/* Mobile toggle */}
           <button
-            className={`lg:hidden p-2 rounded-lg transition-colors ${scrolled ? 'text-navy-600 hover:bg-navy-50' : 'text-white hover:bg-white/10'}`}
+            className="lg:hidden p-2 rounded-lg text-navy-600 hover:bg-navy-50 transition-colors"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Toggle menu"
           >
