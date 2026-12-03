@@ -5,7 +5,9 @@ import {
   Award,
   TrendingUp,
   BookOpen,
+  ArrowUpRight,
 } from 'lucide-react';
+import useScrollReveal from '../../hooks/useScrollReveal';
 
 const features = [
   {
@@ -54,28 +56,33 @@ const features = [
 
 const colorMap = {
   electric: {
-    bg: 'bg-electric-50',
+    gradientFrom: 'from-electric-500',
+    gradientTo: 'to-electric-600',
     icon: 'text-electric-500',
-    ring: 'ring-electric-100',
+    bar: 'bg-electric-500',
   },
   accent: {
-    bg: 'bg-accent-50',
+    gradientFrom: 'from-accent-400',
+    gradientTo: 'to-accent-600',
     icon: 'text-accent-500',
-    ring: 'ring-accent-100',
+    bar: 'bg-accent-500',
   },
   success: {
-    bg: 'bg-success-50',
+    gradientFrom: 'from-success-400',
+    gradientTo: 'to-success-600',
     icon: 'text-success-500',
-    ring: 'ring-success-100',
+    bar: 'bg-success-500',
   },
 };
 
 export default function Features() {
+  const sectionRef = useScrollReveal();
+
   return (
-    <section className="py-20 lg:py-28 bg-white" id="features">
+    <section ref={sectionRef} className="py-20 lg:py-28 bg-white" id="features">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section header */}
-        <div className="text-center max-w-2xl mx-auto mb-16">
+        <div data-reveal className="text-center max-w-2xl mx-auto mb-16">
           <p className="text-sm font-semibold uppercase tracking-wider text-electric-500 mb-3">
             Why SkillForge
           </p>
@@ -90,19 +97,28 @@ export default function Features() {
 
         {/* Feature grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {features.map(({ icon: Icon, title, description, color }) => {
+          {features.map(({ icon: Icon, title, description, color }, idx) => {
             const c = colorMap[color];
             return (
               <div
                 key={title}
-                className="group p-6 rounded-2xl border border-navy-100 hover:border-navy-200 bg-white hover:shadow-lg transition-all duration-300"
+                data-reveal
+                className={`stagger-${idx + 1} group relative p-6 rounded-2xl border border-navy-100 bg-white hover:shadow-xl transition-all duration-300 overflow-hidden`}
               >
+                {/* Hover accent bar */}
                 <div
-                  className={`inline-flex items-center justify-center w-14 h-14 rounded-xl ${c.bg} ring-1 ${c.ring} mb-5`}
+                  className={`absolute left-0 top-0 bottom-0 w-1 ${c.bar} scale-y-0 group-hover:scale-y-100 transition-transform duration-300 origin-top`}
+                />
+
+                <div
+                  className={`inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br ${c.gradientFrom} ${c.gradientTo} mb-5 group-hover:scale-110 transition-transform duration-300`}
                 >
-                  <Icon className={`w-7 h-7 ${c.icon}`} />
+                  <Icon className="w-7 h-7 text-white" />
                 </div>
-                <h3 className="font-display text-lg font-bold text-navy-900 mb-2">{title}</h3>
+                <h3 className="font-display text-lg font-bold text-navy-900 mb-2 flex items-center gap-2">
+                  {title}
+                  <ArrowUpRight className="w-4 h-4 text-navy-300 opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300" />
+                </h3>
                 <p className="text-navy-500 leading-relaxed text-[15px]">{description}</p>
               </div>
             );

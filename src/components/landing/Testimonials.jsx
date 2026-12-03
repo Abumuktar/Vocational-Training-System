@@ -1,4 +1,5 @@
 import { Star, Quote } from 'lucide-react';
+import useScrollReveal from '../../hooks/useScrollReveal';
 
 const testimonials = [
   {
@@ -31,11 +32,13 @@ const testimonials = [
 ];
 
 export default function Testimonials() {
+  const sectionRef = useScrollReveal();
+
   return (
-    <section className="py-20 lg:py-28 bg-brand">
+    <section ref={sectionRef} className="py-20 lg:py-28 bg-[#F8FAFC]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section header */}
-        <div className="text-center max-w-2xl mx-auto mb-16">
+        <div className="text-center max-w-2xl mx-auto mb-16" data-reveal>
           <p className="text-sm font-semibold uppercase tracking-wider text-electric-500 mb-3">
             Testimonials
           </p>
@@ -49,13 +52,14 @@ export default function Testimonials() {
 
         {/* Testimonial cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-          {testimonials.map((t) => (
+          {testimonials.map((t, idx) => (
             <div
               key={t.name}
-              className="relative p-6 rounded-2xl border border-navy-100 bg-white hover:shadow-lg transition-shadow duration-300"
+              data-reveal={`stagger-${idx + 1}`}
+              className="relative p-6 rounded-2xl border border-navy-100 bg-white hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
             >
               {/* Quote icon */}
-              <Quote className="w-8 h-8 text-navy-100 mb-4" />
+              <Quote className="w-10 h-10 text-electric-100 mb-4" />
 
               {/* Stars */}
               <div className="flex gap-0.5 mb-4">
@@ -72,7 +76,7 @@ export default function Testimonials() {
               {/* Author */}
               <div className="flex items-center gap-3">
                 <div
-                  className={`w-10 h-10 rounded-full ${t.color} flex items-center justify-center text-white text-sm font-bold`}
+                  className={`w-10 h-10 rounded-full ${t.color} flex items-center justify-center text-white text-sm font-bold ring-2 ring-white shadow-md`}
                 >
                   {t.initials}
                 </div>
