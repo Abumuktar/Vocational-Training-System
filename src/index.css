@@ -11,7 +11,8 @@
     -moz-osx-font-smoothing: grayscale;
   }
   body {
-    @apply font-sans text-navy-900 bg-white;
+    @apply font-sans text-navy-900;
+    background-color: #F8FAFC;
   }
 }
 

@@ -56,6 +56,9 @@ export default {
           800: '#14532d',
           900: '#052e16',
         },
+        brand: {
+          DEFAULT: '#F8FAFC',
+        },
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],

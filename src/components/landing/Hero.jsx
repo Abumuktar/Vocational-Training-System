@@ -56,7 +56,7 @@ const floatingAvatars = [
 
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden bg-white min-h-[90vh] flex items-center">
+    <section className="relative overflow-hidden bg-brand min-h-[90vh] flex items-center">
       {/* Subtle background grid */}
       <div
         className="absolute inset-0 pointer-events-none opacity-[0.35]"
