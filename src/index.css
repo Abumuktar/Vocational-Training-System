@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    @apply font-sans text-navy-900 bg-white;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-6 py-3 bg-electric-500 text-white font-semibold rounded-xl
+           hover:bg-electric-600 active:bg-electric-700 transition-all duration-200
+           focus:outline-none focus:ring-2 focus:ring-electric-500 focus:ring-offset-2
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-6 py-3 bg-white text-navy-900 font-semibold rounded-xl
+           border-2 border-navy-200 hover:border-electric-500 hover:text-electric-500
+           active:bg-navy-50 transition-all duration-200
+           focus:outline-none focus:ring-2 focus:ring-electric-500 focus:ring-offset-2;
+  }
+  .btn-accent {
+    @apply inline-flex items-center justify-center px-6 py-3 bg-accent-500 text-white font-semibold rounded-xl
+           hover:bg-accent-600 active:bg-accent-700 transition-all duration-200
+           focus:outline-none focus:ring-2 focus:ring-accent-500 focus:ring-offset-2;
+  }
+  .card {
+    @apply bg-white rounded-2xl border border-navy-100 shadow-sm hover:shadow-md transition-shadow duration-200;
+  }
+  .card-elevated {
+    @apply bg-white rounded-2xl shadow-lg border border-navy-50;
+  }
+  .gradient-navy {
+    @apply bg-gradient-to-br from-navy-900 via-navy-800 to-navy-700;
+  }
+  .gradient-electric {
+    @apply bg-gradient-to-r from-electric-500 to-electric-600;
+  }
+  .input-field {
+    @apply w-full px-4 py-3 rounded-xl border border-navy-200 bg-white text-navy-900
+           placeholder:text-navy-400 focus:outline-none focus:ring-2 focus:ring-electric-500
+           focus:border-electric-500 transition-all duration-200;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-navy-200 rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-navy-300;
+}
